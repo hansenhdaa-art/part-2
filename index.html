@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Puzzle Vault — Part 2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Puzzle Vault — Unlock the Message</h1>
+      <p>Three elaborate puzzles. Solve each to reveal a portion of the hidden message. When all three portions are revealed, the full message is assembled.</p>
+    </header>
+
+    <section class="status">
+      <div id="progress">Progress: <span id="solved-count">0</span>/3 solved</div>
+    </section>
+
+    <section class="puzzle" id="puzzle-1">
+      <h2>Puzzle 1 — The Sundial Cipher</h2>
+      <p>
+        A Vigenère-encoded portion of the message is displayed below. The Vigenère key is hidden in the
+        acrostic of the poem that follows. Find the key (first letters of each line) and enter it to decode.
+      </p>
+
+      <div class="card">
+        <label>Encoded text (part 1):</label>
+        <textarea id="encoded1" rows="4" readonly></textarea>
+
+        <label>Acrostic poem (first letters of each line form the key):</label>
+        <pre class="poem" id="poem">
+  Shadows lengthen, turning gold to gray
+  Under arches where old echoes sleep
+  Night retreats as daylight finds its way
+  Dawn arrives — the chime of time runs deep
+  In quiet corners a soft hourglass slips
+  And sunlit markers point to what we seek
+  Light that measures, turning on its hips
+        </pre>
+
+        <div class="controls">
+          <input id="key1" placeholder="enter key (letters only)">
+          <button id="try1">Decode</button>
+        </div>
+
+        <div class="result" id="result1" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="puzzle" id="puzzle-2">
+      <h2>Puzzle 2 — The Tile Scramble</h2>
+      <p>
+        The second portion of the message was printed on a 3×3 tile sheet and then scrambled.
+        Reassemble the tiles into the correct reading order (left→right, top→bottom).
+        When the board is solved the hidden text will be revealed.
+      </p>
+
+      <div class="card">
+        <div id="board" class="board"></div>
+        <div class="controls">
+          <button id="shuffle">Shuffle</button>
+          <button id="reset2">Reset</button>
+        </div>
+        <div class="result" id="result2" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="puzzle" id="puzzle-3">
+      <h2>Puzzle 3 — The Clockwork Logic</h2>
+      <p>
+        Answer the riddles below. Each correct answer yields a digit. Combine the digits to form a number N.
+        The third portion has been Caesar-shifted forward by N (mod 26). When you supply the correct N,
+        the third portion will be revealed.
+      </p>
+
+      <div class="card">
+        <ol class="quiz">
+          <li>
+            Riddle A: "I have keys but no locks. I have space but no room. You can enter but can’t go outside."<br>
+            <label><input type="radio" name="q1" value="1"> 1</label>
+            <label><input type="radio" name="q1" value="2"> 2</label>
+            <label><input type="radio" name="q1" value="3"> 3</label>
+            <label><input type="radio" name="q1" value="4"> 4</label>
+            <small>(select the digit corresponding to the correct answer from the list below)</small>
+            <div class="answers hidden" id="answers-q1">
+              <ol>
+                <li>Keyboard</li><!-- correct corresponds to digit 3 (for example) -->
+                <li>Map</li>
+                <li>Keyboard (correct)</li>
+                <li>Door</li>
+              </ol>
+            </div>
+          </li>
+
+          <li>
+            Riddle B: "The more you take, the more you leave behind."<br>
+            <label><input type="radio" name="q2" value="5"> 5</label>
+            <label><input type="radio" name="q2" value="6"> 6</label>
+            <label><input type="radio" name="q2" value="7"> 7</label>
+            <label><input type="radio" name="q2" value="8"> 8</label>
+            <div class="answers hidden" id="answers-q2">
+              <ol>
+                <li>Holes</li>
+                <li>Footsteps (correct)</li>
+                <li>Time</li>
+                <li>Light</li>
+              </ol>
+            </div>
+          </li>
+
+          <li>
+            Riddle C: "I speak without a mouth and hear without ears. I have no body, but I come alive with wind." <br>
+            <label><input type="radio" name="q3" value="9"> 9</label>
+            <label><input type="radio" name="q3" value="0"> 0</label>
+            <label><input type="radio" name="q3" value="1"> 1</label>
+            <label><input type="radio" name="q3" value="2"> 2</label>
+            <div class="answers hidden" id="answers-q3">
+              <ol>
+                <li>Echo (correct)</li>
+                <li>Tree</li>
+                <li>Paper</li>
+                <li>Shadow</li>
+              </ol>
+            </div>
+          </li>
+        </ol>
+
+        <div class="controls">
+          <input id="digits" placeholder="enter concatenated digits (e.g. 375)">
+          <button id="try3">Unlock</button>
+        </div>
+
+        <div class="result" id="result3" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="assemble" class="card assemble">
+      <h2>Assemble</h2>
+      <p>When all three parts are revealed you can assemble the full message here.</p>
+      <button id="assemble-btn" disabled>Assemble Message</button>
+      <textarea id="full-output" rows="8" readonly placeholder="Assemble the message after solving all puzzles"></textarea>
+    </section>
+
+    <footer>
+      <p>Designed for challenge and fun. Hints are deliberately subtle — think laterally.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
